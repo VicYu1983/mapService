@@ -1,0 +1,48 @@
+<html>
+<script src="PEJSImporter.js"></script>
+<script>
+
+    fetch('demo.json')
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+            return response.json(); // 解析 JSON 文件
+        })
+        .then(data => {
+            console.log(data); // 使用 JSON 文件中的數據
+
+            const pejs = pejsImporter.Importer.getInstance();
+            pejs.setContext(data);
+
+            const areas = pejs.getAreas();
+            console.log(areas);
+
+            const rooms = pejs.getRooms();
+            console.log(rooms);
+
+            const equipments = pejs.getEquipments();
+            console.log(equipments);
+
+            const points = pejs.getPoints();
+            console.log(points);
+
+            const layers = pejs.getLayers();
+            console.log(layers);
+
+            // javascript foreach
+            Object.keys(areas).forEach(key => {
+                const area = areas[key];
+
+                const rooms = pejs.getAreaRooms(area);
+
+                console.log(rooms);
+            });
+
+        })
+        .catch(error => {
+            console.error('There was a problem with the fetch operation:', error);
+        });
+</script>
+
+</html>

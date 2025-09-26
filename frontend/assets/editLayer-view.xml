@@ -1,0 +1,9 @@
+<dialog width="300" title="編輯標簽">
+    <vbox width="100%">
+        <label id="lbl_uid" text=""></label>
+        <textfield id="txt_name" placeholder="輸入標簽名稱" />
+        <textarea id="txt_describe" width="100%" placeholder="請輸入描述" text="" />
+        <color-picker id="cp_color"></color-picker>
+        <button id="btn_confirm" text="確定" horizontalAlign="right"></button>
+    </vbox>
+</dialog>

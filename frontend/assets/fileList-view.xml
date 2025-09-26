@@ -1,0 +1,23 @@
+<dialog width="500" title="檔案列表">
+    <vbox width="100%">
+        <tableview id="tv_fileList" width="100%" height="400" contentWidth="100%">
+            <header width="100%">
+                <column id="uid" text="UID" width="75" />
+                <column id="name" text="名稱" width="100%" />
+                <!-- <column id="path" text="檔案位置" width="100%" /> -->
+            </header>
+            <data>
+                <item uid="A1" name="B1" path="C1" />
+                <item uid="A2" name="B2" path="C2" />
+            </data>
+        </tableview>
+        <hbox width="100%">
+            <textfield id="tf_uid" placeholder="UID" width="100%" disabled="true" />
+            <textfield id="tf_name" placeholder="名稱" width="100%" />
+            <button id="btn_load" text="讀取" width="100%"></button>
+            <button id="btn_save" text="覆蓋" width="100%"></button>
+            <button id="btn_saveNew" text="另存" width="100%"></button>
+        </hbox>
+        <!-- <label id="txt_path" /> -->
+    </vbox>
+</dialog>

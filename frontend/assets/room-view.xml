@@ -1,0 +1,6 @@
+<absolute>
+    <hbox>
+        <button id="btn_room" text=""></button>
+        <label id="lbl_name" verticalAlign="center" backgroundColor="black" ></label>
+    </hbox>
+</absolute>

@@ -1,0 +1,11 @@
+point_uid,point_name,equip_uid,equip_name,area_uid,area_name,area_floor,room_uid,room_name,meshUID,follow,layer_names
+point_001,AHU-01,equip_001,空品1,area_001,1樓,0,room_001,大廳,meshA,true,空品
+point_009,AHU-09,equip_001,空品1,area_001,1樓,0,room_001,大廳,,true,空品
+point_010,AHU-10,equip_001,空品1,area_001,1樓,0,room_001,大廳,,false,空品
+point_002,AHU-02,equip_002,空品1,area_001,1樓,0,room_002,厠所,,false,CCTV
+point_003,AHU-03,equip_003,空品1,area_001,1樓,0,room_003,浴室,,true,空品;CCTV
+point_004,AHU-04,equip_004,空品1,area_001,1樓,0,room_004,工廠,,true,空品;CCTV;消防
+point_005,AHU-05,equip_005,CCTV5,area_002,2樓,1,room_005,隔間,,true,CCTV
+point_006,AHU-06,equip_006,CCTV6,area_006,地下一樓,-1,room_006,甲板,,true,CCTV
+point_007,AHU-07,equip_007,消防,area_006,地下一樓,-1,room_006,甲板,,true,消防
+point_008,AHU-08,equip_008,消防,area_006,地下一樓,-1,room_007,甲板2,,true,消防;CCTV

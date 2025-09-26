@@ -1,0 +1,7 @@
+<vbox>
+    <hbox>
+        <button id="btn_point" width="10" height="10" backgroundColor="red"></button>
+        <box id="box_highlight" width="3" height="10" backgroundColor="yellow"></box>
+    </hbox>
+    <absolute id="box_layer"></absolute>
+</vbox>

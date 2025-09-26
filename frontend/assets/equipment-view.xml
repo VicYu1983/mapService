@@ -1,0 +1,16 @@
+<vbox>
+    <hbox>
+        <button id="btn_equip" width="20" height="20" text=""></button>
+        <box id="box_highlight" width="10" height="20" backgroundColor="yellow"></box>
+        <label id="lbl_name" verticalAlign="center" backgroundColor="black" ></label>
+        <label id="lbl_mesh" text="m"></label>
+    </hbox>
+
+    <!-- <button id="btn_equip" width="15" height="15" backgroundColor="blue"></button>
+    <box id="box_highlight" width="5" height="15" backgroundColor="yellow"></box>
+    <absolute id="box_layer"></absolute> -->
+
+    <vbox>
+        <absolute id="box_layer"></absolute>
+    </vbox>
+</vbox>

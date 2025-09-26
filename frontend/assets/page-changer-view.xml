@@ -1,0 +1,7 @@
+<hbox width="100%" disabled="true">
+    <button id="btn_pointFirstPage" text="首" width="100%"></button>
+    <button id="btn_pointPrevPage" text="前" width="100%"></button>
+    <label id="lbl_pointPage" text="1/10" verticalAlign="center"></label>
+    <button id="btn_pointNextPage" text="後" width="100%"></button>
+    <button id="btn_pointLastPage" text="尾" width="100%"></button>
+</hbox>

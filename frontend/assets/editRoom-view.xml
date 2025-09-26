@@ -1,0 +1,22 @@
+<dialog width="300" title="編輯場所">
+    <vbox width="100%">
+        <vbox width="100%">
+
+            <label id="lbl_uid" text=""></label>
+            <hbox id="opt_batch">
+                <checkbox id="chk_name" text="名稱" value="false" />
+                <checkbox id="chk_pos" text="坐標" value="false" />
+            </hbox>
+            <property-grid width="100%">
+                <property-group id="pg_room" text="區域">
+                    <property id="pro_name" label="名稱" value="" />
+                    <property id="pro_pos_x" label="x" type="int" value="1" />
+                    <property id="pro_pos_y" label="y" type="int" value="1" />
+                </property-group>
+            </property-grid>
+        </vbox>
+        <hbox width="100%">
+            <button id="btn_confirm" text="確定" width="100%"></button>
+        </hbox>
+    </vbox>
+</dialog>

@@ -1,0 +1,218 @@
+<vbox width="100%" height="100%" backgroundColor="0x333333" padding="5">
+    <style>
+
+    </style>
+    <menu-bar width="100%">
+        <menu text="檔案">
+            <menu-item id="btn_open" text="打開檔案(Alt+O)" />
+            <menu-item id="btn_clear" text="開新檔案(Alt+N)" />
+            <menu-item id="btn_import" text="匯入檔案(Alt+I)" />
+            <menu-item id="btn_save" text="儲存檔案(Alt+S)" />
+        </menu>
+        <menu id="btn_openCloud" text="雲檔案">
+        </menu>
+        <menu text="匯入主檔">
+            <menu-item id="btn_importCSV" text="匯入主檔" />
+        </menu>
+        <menu text="編輯">
+            <menu-item id="btn_undo" text="上一步(Ctrl+Z)" />
+            <menu-item id="btn_redo" text="下一步(Ctrl+Y)" />
+        </menu>
+        <!-- <menu text="區域">
+            <menu-item id="btn_editArea" text="修改所選區域" />
+        </menu> -->
+
+        <!-- <menu text="標簽">
+            <menu-item id="btn_editLayer" text="修改所選標簽" />
+        </menu> -->
+        <menu text="設備">
+            <menu-item id="btn_editEquipment" text="修改所選設備" />
+            <!-- <menu-item id="btn_clearEquipments" text="清除所有設備" /> -->
+        </menu>
+        <menu text="視窗">
+            <vbox>
+                <checkbox id="chk_room" text="房間列表" />
+                <checkbox id="chk_log" text="系統訊息" />
+            </vbox>
+        </menu>
+        <menu text="開發人員選項">
+            <menu-item id="btn_runTest" text="運行單元測試" />
+        </menu>
+        <!-- <spacer width="100%" /> -->
+    </menu-bar>
+
+    <hbox width="100%" height="100%">
+        <vbox width="300" height="100%">
+            <tabview width="100%" height="100%">
+                <vbox text="區域 / 場所" width="100%" height="100%">
+                    <hbox width="100%">
+                        <button id="btn_addArea" text="新增" width="100%"></button>
+                        <button id="btn_editArea" text="編輯" width="100%"></button>
+                        <button id="btn_removeArea" text="刪除" width="100%"></button>
+                    </hbox>
+                    <tableview id="tv_areaList" width="100%" height="150" contentWidth="100%">
+                        <header width="100%">
+                            <column id="name" text="區域" width="100%" sortable="true" />
+                            <column id="floor" text="樓層" width="100%" sortable="true" />
+                        </header>
+                        <data>
+                        </data>
+                    </tableview>
+                    <tableview id="tv_roomList" width="100%" height="200" contentWidth="100%">
+                        <header width="100%">
+                            <column id="name" text="場所" width="100%" sortable="true" />
+                            <column id="area" text="區域" width="100%" sortable="true" />
+                            <column id="pos" text="坐標" width="100%" />
+                        </header>
+                        <data>
+                        </data>
+                    </tableview>
+                    <hbox width="100%">
+                        <button id="btn_addLayer" text="新增" width="100%"></button>
+                        <button id="btn_editLayer" text="編輯" width="100%"></button>
+                        <button id="btn_removeLayer" text="刪除" width="100%"></button>
+                        <switch id="btn_showNoLayer" text="無標設備" value="true" tooltip="沒有標簽的設備再此可以選擇要不要顯示" verticalAlign="center"></switch>
+                    </hbox>
+                    <hbox width="100%">
+                        <button id="btn_selectAllLayer" text="全選" width="100%"></button>
+                        <button id="btn_clearAllLayer" text="全取消" width="100%"></button>
+                    </hbox>
+                    <tableview id="tv_layerList" width="100%" height="100%" contentWidth="100%">
+                        <header width="400">
+                            <column id="visible" text="顯示" width="40" style="text-align:center;" />
+                            <column id="name" text="名稱" width="150" />
+                            <column id="count" text="數量" width="50" />
+                            <column id="decribe" text="説明" width="100%" />
+                        </header>
+                        <item-renderer verticalAlign="center">
+                            <checkbox id="visible" />
+                        </item-renderer>
+
+                        <data>
+
+                        </data>
+                    </tableview>
+                </vbox>
+            </tabview>
+        </vbox>
+        <vbox width="100%" height="100%">
+            <hbox id="box_editBar" padding="5" width="100%" backgroundColor="darkred">
+                <optionbox id="opt_roomMode" text="場所(F)" group="grp_editMode" selected="true" verticalAlign="center" />
+                <optionbox id="opt_equipmentMode" text="設備(E)" group="grp_editMode" verticalAlign="center" />
+                <optionbox id="opt_pointMode" text="點位(Q)" group="grp_editMode" verticalAlign="center" />
+                <checkbox id="chk_filter" text="過濾" verticalAlign="center"></checkbox>
+                <!-- <button id="btn_moveUp" text="上(W)"></button>
+                <button id="btn_moveDown" text="下(S)"></button>
+                <button id="btn_moveLeft" text="左(A)"></button>
+                <button id="btn_moveRight" text="右(D)"></button>
+                <button id="btn_horiAlign" text="橫(H)" tooltip="所選橫向對齊"></button>
+                <button id="btn_vertAlign" text="縱(V)" tooltip="所選縱向對齊"></button>
+                <button id="btn_batchEdit" text="修改(B)"></button>
+                <button id="btn_clearSelect" text="取消(C)"></button> -->
+                <button id="btn_duplicate" text="複製"></button>
+                <button id="btn_remove" text="刪除(DEL)"></button>
+                <button id="btn_selectChildren" text="選擇子層" tooltip="選擇所有子物件"></button>
+                <button id="btn_horiSeperate" text="橫分" tooltip="所選橫向等分分離"></button>
+                <button id="btn_vertSeperate" text="縱分" tooltip="所選縱向等分分離"></button>
+            </hbox>
+            <label text="拖動畫面:右鍵+拖動滑鼠    放大縮小:滾輪    上一步:Ctrl+Z    下一步:Ctrl+Y    上(W)    下(S)    左(A)    右(D)    橫(H)    縱(V)    修改(B)    取消選取C)    刪除(DEL)"></label>
+            <absolute id="box_equipmentContainer" width="100%" height="100%">
+                <box id="box_imageContainer" width="100%" height="100%"></box>
+            </absolute>
+            <tabview id="tab_logs" width="100%" height="200">
+                <vbox text="系統訊息" width="100%" height="100%">
+                    <scrollview width="100%" height="100%" contentWidth="100%">
+                        <vbox width="100%">
+                            <label id="lbl_systemLog" text=""></label>
+                        </vbox>
+                    </scrollview>
+                    <hbox width="100%">
+                        <button id="btn_clearLog" text="清空"></button>
+                    </hbox>
+                </vbox>
+                <box text="缺失訊息" width="100%" height="100%">
+                    <scrollview width="100%" height="100%" contentWidth="100%">
+                        <vbox width="100%">
+                            <label id="lbl_errorLog" text=""></label>
+                        </vbox>
+                    </scrollview>
+                </box>
+            </tabview>
+        </vbox>
+        <vbox id="box_right" width="300" height="100%">
+
+            <tabview id="tab_sub" width="300" height="100%">
+                <vbox text="設備" width="100%" height="100%">
+                    <tableview id="tv_equipmentList" width="100%" height="100%" contentWidth="100%">
+                        <header width="100%">
+                            <!-- <column id="uid" text="id" width="150" /> -->
+                            <column id="name" text="名稱" width="100%" sortable="true" />
+                            <column id="room" text="場所" width="100%" sortable="true" />
+                            <column id="pos" text="坐標" width="100%" />
+                        </header>
+                        <data>
+                        </data>
+                    </tableview>
+                </vbox>
+                <vbox text="點位" width="100%" height="100%">
+                    <tableview id="tv_pointList" width="100%" height="100%" contentWidth="100%">
+                        <header width="100%">
+                            <!-- <column id="uid" text="id" width="150" /> -->
+                            <column id="name" text="名稱" width="100%" sortable="true" />
+                            <column id="equipment" text="設備" width="100%" sortable="true" />
+                            <column id="pos" text="坐標" width="100%" />
+                        </header>
+                        <data>
+                        </data>
+                    </tableview>
+                    <hbox>
+                        <label id="lbl_pointCount" text="count"></label>
+                    </hbox>
+
+                </vbox>
+
+                <!-- <vbox id="box_props" text="屬性" width="100%" height="100%">
+                <property-grid id="pg1" width="100%" disabled="true">
+                    <property-group id="pg_area" text="區域">
+                        <property id="pro_area_uid" label="UID" value="" disabled="true" />
+                        <property id="pro_area_name" label="名稱" value="" disabled="true" />
+                        <property id="pro_area_width" label="圖片寬度" type="int" value="100" disabled="true" />
+                        <property id="pro_area_height" label="圖片高度" type="int" value="0" disabled="true" />
+                        <property id="pro_area_floor" label="樓層" type="int" value="1" />
+                        <property id="pro_area_rooms" label="涵蓋場所" type="list" value="">
+                            <data>
+                                <item text="-"></item>
+                            </data>
+                        </property>
+                    </property-group>
+
+                    <property-group id="pg_room" text="場所">
+                        <property id="pro_room_uid" label="UID" value="" disabled="true" />
+                        <property id="pro_room_name" label="名稱" value="" />
+                        <property id="pro_room_area_name" label="所在區域" value="" disabled="true" />
+                        <property id="pro_room_pos_x" label="x" type="int" value="0" />
+                        <property id="pro_room_pos_y" label="y" type="int" value="0" />
+                        <property id="pro_room_equipments" label="涵蓋設備" type="list" value="">
+                            <data>
+                                <item text="-"></item>
+                            </data>
+                        </property>
+                    </property-group>
+
+                    <property-group id="pg_equipment" text="設備">
+                        <property id="pro_equip_uid" label="UID" value="" disabled="true" />
+                        <property id="pro_equip_name" label="名稱" value="" />
+                        <property id="pro_equip_follow" label="跟隨場所" type="boolean" value="" />
+                        <property id="pro_equip_area_name" label="所在區域" value="" disabled="true" />
+                        <property id="pro_equip_room_name" label="所在場所" value="" disabled="true" />
+                        <property id="pro_equip_pos_x" label="x" type="int" value="0" />
+                        <property id="pro_equip_pos_y" label="y" type="int" value="0" />
+                    </property-group>
+                </property-grid>
+            </vbox> -->
+
+            </tabview>
+        </vbox>
+
+    </hbox>
+</vbox>

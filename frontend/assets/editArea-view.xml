@@ -1,0 +1,23 @@
+<dialog width="300" title="編輯區域">
+    <vbox width="100%">
+        <vbox width="100%">
+            <label id="lbl_uid" text=""></label>
+            <property-grid id="pg1" width="100%">
+                <property-group id="pg_area" text="區域">
+                    <property id="pro_area_name" label="名稱" value="" />
+                    <property id="pro_area_floor" label="樓層" type="int" value="1" />
+                </property-group>
+            </property-grid>
+        </vbox>
+        <label width="100%" text="注意每一個區域的圖片大小必須一致，否則編輯出來的點位沒有意義" backgroundColor="black" />
+        <vbox width="100%">
+            <absolute width="100%">
+                <box id="box_image" width="100%" horizontalAlign="center"></box>
+            </absolute>
+        </vbox>
+        <hbox width="100%">
+            <button id="btn_loadImage" text="選取圖片" width="100%"></button>
+            <button id="btn_confirm" text="確定" width="100%"></button>
+        </hbox>
+    </vbox>
+</dialog>
